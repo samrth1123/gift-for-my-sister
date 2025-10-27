@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sister Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Zeyada&display=swap');
+.paper{
+    padding: 100px 100px ;
+}
+body{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://media.istockphoto.com/id/1355531876/vector/newspaper-paper-grunge-vintage-old-aged-texture-background.jpg?s=612x612&w=is&k=20&c=tjA450QQ_7Xyaf7J-2oLjpceAXj-6N6j4pYVnshNDBo=');
+    background-size: 1000px;
+    background-position: center;
+}
+.paper{
+    border: 5px solid rgb(9, 0, 0);
+    position: absolute;
+  background-color: white;
+    background-size: 500px;
+    background-repeat:  center ;
+    padding: 20px 100px ;
+    transform: rotate(-5deg) ;
+    box-shadow: 1px 15px 20px  0px  rgba(0, 0, 0, 0);
+    width: 500px;
+    height: 500px;
+}
+p{
+  font-family: "Zeyada", cursive;
+
+  font-size: 35px;
+
+}
+.paper::after{
+    content: "";
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-size: 150px;
+    
+}
+</style>
+</head>
+<body>
+
+  <div class="paper" style="position: relative; width: 200px; height: 200px; border-radius: 50%; font-size: 5px; padding: 10px;">
+    <p>Forgive me, sis — you’re not just family, you’re the best part of it.</p>
+  </div>
+
+  <div class="paper" style="padding: 10px; height: 700px; background-image: url('WhatsApp\ Image\ 2025-10-26\ at\ 8.23.50\ PM.jpeg'); background-size: cover; background-position: center;">
+    <p>Sorry for being a pain sometimes — you’re still the best sister anyone could ever ask for.</p>
+  </div>
+
+  <div class="paper" style="padding: 10px; height: 700px; background-image: url('WhatsApp\ Image\ 2025-10-26\ at\ 8.23.50\ PM\ \(1\).jpeg');">
+    <p>Even when we fight, I know you’ve got the biggest heart. Sorry, sis — love you more than my ego.</p>
+  </div>
+
+  <div class="paper" style="padding: 10px; height: 700px; background-image: url('WhatsApp\ Image\ 2025-10-26\ at\ 8.23.51\ PM.jpeg');">
+    <p>My bad for the attitude — you deserve nothing but respect, love, and endless appreciation.</p>
+  </div>
+  
+  <div class="paper" style="padding: 10px; height: 700px; background-image: url('WhatsApp\ Image\ 2025-10-26\ at\ 8.23.49\ PM.jpeg');">
+    <p>My bad for the attitude — you deserve nothing but respect, love, and endless appreciation.</p>
+  </div>
+
+
+  <script src="script.js">   let highestZ = 1;
+
+    class Paper {
+      holdingpaper = false;
+
+      prevmousex = 0;
+      prevmousey = 0;
+
+      mousex = 0;
+      mousey = 0;
+
+      velocityx = 0;
+      velocityy = 0;
+
+      currentpaperx = 0;
+      currentpapery = 0;
+
+      init(paper) {
+        paper.addEventListener('mousedown', (e) => {
+          this.holdingpaper = true;
+          paper.style.zIndex = highestZ;
+          highestZ += 1;
+
+          this.prevmousex = e.clientX;
+          this.prevmousey = e.clientY;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          this.mousex = e.clientX;
+          this.mousey = e.clientY;
+
+          this.velocityx = this.mousex - this.prevmousex;
+          this.velocityy = this.mousey - this.prevmousey;
+
+          if (this.holdingpaper) {
+            this.currentpaperx += this.velocityx;
+            this.currentpapery += this.velocityy;
+
+            this.prevmousex = this.mousex;
+            this.prevmousey = this.mousey;
+
+            paper.style.transform = `translate(${this.currentpaperx}px, ${this.currentpapery}px)`;
+          }
+        });
+
+        window.addEventListener('mouseup', () => {
+          this.holdingpaper = false;
+        });
+      }
+    }
+
+    const papers = Array.from(document.querySelectorAll('.paper'));
+    papers.forEach(paperEl => {
+      const p = new Paper();
+      p.init(paperEl);
+    });</script>
+</body>
+</html>

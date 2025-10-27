@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Zeyada&display=swap');
+.paper{
+    padding: 100px 100px ;
+}
+body{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://media.istockphoto.com/id/1355531876/vector/newspaper-paper-grunge-vintage-old-aged-texture-background.jpg?s=612x612&w=is&k=20&c=tjA450QQ_7Xyaf7J-2oLjpceAXj-6N6j4pYVnshNDBo=');
+    background-size: 1000px;
+    background-position: center;
+}
+.paper{
+    border: 5px solid rgb(9, 0, 0);
+    position: absolute;
+  background-color: white;
+    background-size: 500px;
+    background-repeat:  center ;
+    padding: 20px 100px ;
+    transform: rotate(-5deg) ;
+    box-shadow: 1px 15px 20px  0px  rgba(0, 0, 0, 0);
+    width: 500px;
+    height: 500px;
+}
+p{
+  font-family: "Zeyada", cursive;
+
+  font-size: 35px;
+
+}
+.paper::after{
+    content: "";
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-size: 150px;
+    
+}
